@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SONIQ — Smart Song Clustering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">♫</span><span>soniq<span class="dot">.</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="#overview"><span>◫</span> Overview</a>
+    <a class="nav-item" href="#clusters"><span>◉</span> Song clusters</a>
+    <a class="nav-item" href="#upload"><span>⇧</span> Upload dataset</a>
+    <div class="side-bottom"><div class="mini-equalizer"><i></i><i></i><i></i><i></i><i></i></div><p>Find the rhythm<br>in your data.</p><small>POWERED BY K-MEANS ML</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">MACHINE LEARNING PROJECT</span><h1>Music, <em>decoded.</em></h1></div><div class="top-right"><span class="status-dot"></span> MODEL READY <span class="avatar">S</span></div></header>
+    <section class="hero">
+      <div class="hero-copy"><div class="pill">✦ &nbsp; K-MEANS CLUSTERING</div><h2>Every song has<br>a <span>pattern.</span></h2><p>Discover hidden music groups by analysing two simple features — tempo and energy. Let machine learning organise your sound.</p><button class="primary-btn" id="demoBtn">Explore demo dataset <span>↗</span></button></div>
+      <div class="hero-art"><div class="vinyl"><div class="vinyl-center">♫</div></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-tag tag-a">TEMPO <b>128 BPM</b></div><div class="floating-tag tag-b">ENERGY <b>0.82</b></div><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+    <section class="stats" id="overview">
+      <div class="stat-card"><span class="stat-icon purple">♫</span><div><small>SONGS ANALYSED</small><strong id="songCount">—</strong><p>Tracks in dataset</p></div></div>
+      <div class="stat-card"><span class="stat-icon orange">◉</span><div><small>CLUSTERS CREATED</small><strong id="clusterCount">—</strong><p>Unique music groups</p></div></div>
+      <div class="stat-card"><span class="stat-icon green">⌁</span><div><small>SILHOUETTE SCORE</small><strong id="silhouette">—</strong><p>Cluster quality indicator</p></div></div>
+    </section>
+    <section class="content-grid">
+      <div class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">DATA VISUALISATION</span><h3>Tempo vs Energy</h3></div><span class="chart-legend">● Each colour = a cluster</span></div><div class="chart-wrap"><canvas id="scatterChart"></canvas></div><div class="axis-note"><span>← LOWER TEMPO</span><span>HIGHER TEMPO →</span></div></div>
+      <div class="panel upload-panel" id="upload"><div class="panel-head"><div><span class="eyebrow">YOUR OWN MUSIC DATA</span><h3>Upload a dataset</h3></div><span class="upload-symbol">⇧</span></div>
+        <form id="uploadForm"><label class="drop-zone" for="csvFile"><span class="upload-cloud">↑</span><b>Drop your CSV here</b><small>or click to browse files</small><span class="file-name" id="fileName">No file selected</span></label><input id="csvFile" name="file" type="file" accept=".csv" required>
+          <div class="cluster-setting"><label for="clusters">Number of clusters</label><div class="range-row"><input id="clusters" name="clusters" type="range" min="2" max="8" value="3"><b id="clusterValue">3</b></div></div>
+          <button class="primary-btn full" type="submit" id="runBtn">Run K-Means <span>↗</span></button>
+        </form><p class="hint">CSV needs <b>tempo</b> and <b>energy</b> columns. Song and Artist are optional.</p>
+        <div id="message" class="message" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="clusters-section" id="clusters"><div class="section-heading"><div><span class="eyebrow">THE RESULTS</span><h3>Your music universe</h3></div><span class="result-note" id="resultNote">Load the demo to see results</span></div><div id="clusterCards" class="cluster-grid"><div class="empty-state">♫<b>Your clusters will appear here</b><span>Explore the demo dataset or upload your own CSV.</span></div></div></section>
+    <footer><span>SONIQ <b>•</b> ML MINI PROJECT</span><span>Built with Python · Flask · Scikit-learn</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
